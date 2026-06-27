@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23CA8A04' d='M50 0L100 100H0L50 0Z'/%3E%3C/svg%3E">
+    <title>Book Consultation | Artisan Woodworks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        sandal: {
+                            500: '#D2B48C',
+                            600: '#B8966E',
+                            700: '#A07D54',
+                            800: '#8B5A2B',
+                        }
+                    }
+                }
+            }
+        };
+
+        function applySettings() {
+            if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
+            document.documentElement.dir = localStorage.dir || 'ltr';
+        }
+        applySettings();
+    </script>
+</head>
+<body class="bg-stone-50 dark:bg-gray-950 font-sans transition-colors duration-300">
+
+    <!-- Navbar -->
+    <nav class="p-6 flex justify-between items-center bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800">
+        <a href="index.html" class="flex items-center gap-2">
+            <img src="assets/logo" alt="Logo" class="w-10 h-10 object-contain dark:invert">
+            <span class="text-2xl font-bold text-gray-900 dark:text-white">Art</span>
+        </a>        
+        <div class="flex gap-4">
+            <button onclick="toggleTheme()" class="w-10 h-10 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-sandal-600 hover:text-white transition-all transform hover:scale-105 active:scale-95 text-lg">🌓</button>
+            <button onclick="toggleDir()" id="dir-btn" class="w-10 h-10 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-sandal-600 hover:text-white transition-all transform hover:scale-105 active:scale-95 text-xs font-bold">LTR</button>
+        </div>
+    </nav>
+
+    <!-- Booking Main -->
+  <main class="py-16 px-6">
+    <div class="max-w-2xl mx-auto bg-white dark:bg-gray-900 p-8 md:p-12 rounded-3xl shadow-xl border border-gray-100 dark:border-gray-800">
+        <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 dark:text-white mb-2">Book Your Consultation</h2>
+        <p class="text-gray-500 text-center dark:text-gray-400 mb-10">Select your preferred date and tell us about your project.</p>
+        
+        <form class="space-y-6">
+            <!-- Name & Contact -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <input type="text" placeholder="Full Name" class="w-full p-4 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 focus:ring-2 focus:ring-sandal-600 outline-none text-gray-900 dark:text-white transition-all">
+                <input type="tel" placeholder="Phone Number" class="w-full p-4 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 focus:ring-2 focus:ring-sandal-600 outline-none text-gray-900 dark:text-white transition-all">
+            </div>
+
+            <!-- Category & Budget -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <select class="w-full p-4 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 focus:ring-2 focus:ring-sandal-600 outline-none text-gray-500 dark:text-gray-400">
+                    <option>Furniture Category</option>
+                    <option>Dining Tables</option>
+                    <option>Beds & Bedroom</option>
+                    <option>Wardrobes</option>
+                    <option>Kitchen Cabinets</option>
+                </select>
+                <select class="w-full p-4 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 focus:ring-2 focus:ring-sandal-600 outline-none text-gray-500 dark:text-gray-400">
+                    <option>Estimated Budget</option>
+                    <option>₹ 20,000 - ₹ 50,000</option>
+                    <option>₹ 50,000 - ₹ 1,00,000</option>
+                    <option>₹ 1,00,000+</option>
+                </select>
+            </div>
+
+            <!-- Date & Time -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <input type="date" class="w-full p-4 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 focus:ring-2 focus:ring-sandal-600 outline-none text-gray-500 dark:text-gray-400">
+                <select class="w-full p-4 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 focus:ring-2 focus:ring-sandal-600 outline-none text-gray-500 dark:text-gray-400">
+                    <option>Preferred Time</option>
+                    <option>Morning (9am - 12pm)</option>
+                    <option>Afternoon (12pm - 4pm)</option>
+                    <option>Evening (4pm - 7pm)</option>
+                </select>
+            </div>
+
+            <!-- Address -->
+            <input type="text" placeholder="Project Site Address" class="w-full p-4 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 focus:ring-2 focus:ring-sandal-600 outline-none text-gray-900 dark:text-white transition-all">
+
+            <!-- Message -->
+            <textarea placeholder="Specific requirements, wood type preferences, or design style..." rows="4" class="w-full p-4 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 focus:ring-2 focus:ring-sandal-600 outline-none text-gray-900 dark:text-white transition-all"></textarea>
+
+            <!-- Submit -->
+            <button class="w-full py-4 bg-sandal-600 text-white font-bold rounded-xl hover:bg-sandal-700 transition-all hover:scale-[1.01] active:scale-[0.99] shadow-lg shadow-sandal-600/20">
+                Confirm Booking
+            </button>
+        </form>
+    </div>
+</main>
+
+    <script>
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+        function toggleDir() {
+            const btn = document.getElementById('dir-btn');
+            const newDir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl';
+            document.documentElement.dir = newDir;
+            localStorage.dir = newDir;
+            btn.innerText = newDir.toUpperCase();
+        }
+        document.getElementById('dir-btn').innerText = (localStorage.dir || 'ltr').toUpperCase();
+    </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23CA8A04' d='M50 0L100 100H0L50 0Z'/%3E%3C/svg%3E">
+    <title>Coming Soon | Artisan Woodworks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        sandal: {
+                            500: '#D2B48C',
+                            600: '#B8966E',
+                            700: '#A07D54',
+                            800: '#8B5A2B',
+                        }
+                    }
+                }
+            }
+        };
+
+        function applySettings() {
+            if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
+            document.documentElement.dir = localStorage.dir || 'ltr';
+        }
+        applySettings();
+    </script>
+</head>
+<body class="bg-stone-50 dark:bg-gray-950 font-sans transition-colors duration-300">
+
+    <nav class="p-6 flex justify-between items-center bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800">
+        <a href="index.html" class="flex items-center gap-2">
+            <img src="assets/logo" alt="Logo" class="w-10 h-10 object-contain dark:invert">
+            <span class="text-2xl font-bold text-gray-900 dark:text-white">Art</span>
+        </a>        
+        <div class="flex gap-4">
+            <button onclick="toggleTheme()" class="w-10 h-10 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-sandal-600 hover:text-white transition-all transform hover:scale-105 active:scale-95 text-lg">🌓</button>
+            <button onclick="toggleDir()" id="dir-btn" class="w-10 h-10 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-sandal-600 hover:text-white transition-all transform hover:scale-105 active:scale-95 text-xs font-bold">LTR</button>
+        </div>
+    </nav>
+
+    <main class="min-h-[70vh] flex items-center justify-center p-6 text-center">
+        <div class="max-w-xl w-full">
+            <div class="inline-block px-4 py-1.5 mb-6 rounded-full bg-sandal-100 dark:bg-sandal-800 text-sandal-800 dark:text-sandal-500 text-sm font-bold uppercase tracking-widest">
+                Work in Progress
+            </div>
+
+            <h1 class="text-4xl md:text-6xl font-serif font-bold text-gray-900 dark:text-white mb-6">Something Great is Crafting</h1>
+            <p class="text-gray-600 dark:text-gray-400 mb-10 text-lg leading-relaxed">
+                We are busy fine-tuning our workshop and design concepts. We'll be live very soon. Stay tuned for our grand opening!
+            </p>
+
+            <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="Enter your email" class="flex-1 p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-sandal-600 outline-none">
+                <button class="px-8 py-4 bg-sandal-600 text-white font-bold rounded-xl hover:bg-sandal-700 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-sandal-600/20">
+                    Notify Me
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+        function toggleDir() {
+            const btn = document.getElementById('dir-btn');
+            const newDir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl';
+            document.documentElement.dir = newDir;
+            localStorage.dir = newDir;
+            btn.innerText = newDir.toUpperCase();
+        }
+        document.getElementById('dir-btn').innerText = (localStorage.dir || 'ltr').toUpperCase();
+    </script>
+</body>
+</html>

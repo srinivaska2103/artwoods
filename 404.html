@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23CA8A04' d='M50 0L100 100H0L50 0Z'/%3E%3C/svg%3E">
+    <title>404 - Page Not Found | Artisan Woodworks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        sandal: {
+                            500: '#D2B48C',
+                            600: '#B8966E',
+                            700: '#A07D54',
+                            800: '#8B5A2B',
+                        }
+                    }
+                }
+            }
+        };
+
+        function applySettings() {
+            if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
+            document.documentElement.dir = localStorage.dir || 'ltr';
+        }
+        applySettings();
+    </script>
+</head>
+<body class="bg-stone-50 dark:bg-gray-950 font-sans transition-colors duration-300">
+
+    <!-- Navbar (Simplified) -->
+    <nav class="p-6 flex justify-between items-center bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800">
+        <a href="index.html" class="flex items-center gap-2">
+            <img src="assets/logo" alt="Logo" class="w-10 h-10 object-contain dark:invert">
+            <span class="text-2xl font-bold text-gray-900 dark:text-white">Art</span>
+        </a>       
+
+        
+ <div class="flex gap-4">
+            <button onclick="toggleTheme()" class="w-10 h-10 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-sandal-600 hover:text-white transition-all transform hover:scale-105 active:scale-95 text-lg">🌓</button>
+            <button onclick="toggleDir()" id="dir-btn" class="w-10 h-10 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-sandal-600 hover:text-white transition-all transform hover:scale-105 active:scale-95 text-xs font-bold">LTR</button>
+        </div>
+    </nav>
+
+    <!-- 404 Main -->
+    <main class="min-h-[70vh] flex items-center justify-center p-6 text-center">
+        <div class="max-w-md w-full">
+            <!-- Large 404 Text -->
+            <h1 class="text-[120px] md:text-[160px] font-extrabold text-sandal-600 leading-none select-none">404</h1>
+            
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mt-4 mb-6">Page Not Found</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-10 leading-relaxed">
+                Oops! It seems like the page you are looking for has been moved or doesn't exist. Let's get you back to our workshop.
+            </p>
+
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html" class="px-8 py-4 bg-sandal-600 text-white font-bold rounded-xl hover:bg-sandal-700 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-sandal-600/20">
+                    Back to Home
+                </a>
+                <a href="contact.html" class="px-8 py-4 border-2 border-sandal-600 text-sandal-600 font-bold rounded-xl hover:bg-sandal-600 hover:text-white transition-all hover:scale-105 active:scale-95">
+                    Contact Support
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+        function toggleDir() {
+            const btn = document.getElementById('dir-btn');
+            const newDir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl';
+            document.documentElement.dir = newDir;
+            localStorage.dir = newDir;
+            btn.innerText = newDir.toUpperCase();
+        }
+          document.getElementById('dir-btn').innerText = (localStorage.dir || 'ltr').toUpperCase();
+
+    </script>
+</body>
+</html>
