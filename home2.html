@@ -1,23 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23CA8A04' d='M50 0L100 100H0L50 0Z'/%3E%3C/svg%3E">
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23CA8A04' d='M50 0L100 100H0L50 0Z'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 <title>Artisan Woodworks | Custom Furniture</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
         tailwind.config = { 
             darkMode: 'class',
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Outfit', 'sans-serif'],
+                    },
                     colors: {
                         sandal: {
-                            500: '#D2B48C',
-                            600: '#B8966E',
-                            700: '#A07D54',
-                            800: '#8B5A2B',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                            700: '#B45309',
+                            800: '#92400E',
                         }
                     }
                 }
@@ -35,53 +39,45 @@
     </script>
 </head>
 <body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 font-sans transition-colors duration-300">
-
-<nav class="fixed w-full top-0 left-0 bg-white dark:bg-gray-900 shadow-md z-50 transition-all duration-300">
-    <div class="max-w-[1440px] mx-auto flex items-center justify-between px-4 md:px-6 lg:px-10 py-3">
-        
-        <!-- Logo - Shrinks slightly on smaller laptops -->
-        <a href="index.html" class="flex items-center gap-2 hover:opacity-80 transition-opacity flex-shrink-0 z-20">
-            <img src="assets/logo" alt="Artisan Logo" class="w-8 h-8 md:w-10 md:h-10 object-contain dark:invert">
-            <span class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">ArtWoods</span>
-        </a> 
-        
-        <!-- Mobile Hamburger -->
-        <button id="menu-btn" class="lg:hidden p-2 focus:outline-none z-20">
-            <svg class="w-8 h-8 text-gray-800 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-            </svg>
-        </button>
-
-        <!-- Menu Container -->
-        <div id="menu" class="hidden lg:flex fixed lg:relative top-0 left-0 w-full h-screen lg:h-auto bg-white dark:bg-gray-900 lg:bg-transparent shadow-lg lg:shadow-none items-center justify-center lg:justify-end lg:flex-1 font-semibold p-6 lg:p-0 flex-col lg:flex-row transition-all duration-300">
-            
-            <!-- Links - Uses 'text-sm' on smaller laptops, 'text-base' on large screens -->
-            <div class="flex flex-col lg:flex-row gap-5 xl:gap-8 lg:items-center text-center lg:mr-4 xl:mr-10 text-sm xl:text-base">
-                <a href="index.html" class="nav-link hover:text-sandal-600 transition-colors whitespace-nowrap">Home</a>
-                <a href="home2.html" class="nav-link hover:text-sandal-600 transition-colors whitespace-nowrap">Home2</a>
-                <a href="aboutus.html" class="nav-link hover:text-sandal-600 transition-colors whitespace-nowrap">About Us</a>
-                <a href="services.html" class="nav-link hover:text-sandal-600 transition-colors whitespace-nowrap">Services</a>
-                <a href="gallery.html" class="nav-link hover:text-sandal-600 transition-colors whitespace-nowrap">Gallery</a>
-                <a href="pricing.html" class="nav-link hover:text-sandal-600 transition-colors whitespace-nowrap">Pricing</a>
-                <a href="contact.html" class="nav-link hover:text-sandal-600 transition-colors whitespace-nowrap">Contact</a>
-            </div>
-            
-            <!-- Buttons - Kept compact -->
-            <div class="flex flex-col lg:flex-row items-center gap-3 mt-8 lg:mt-0">
-                <div class="flex gap-2">
-                    <button onclick="toggleTheme()" class="w-9 h-9 flex items-center justify-center bg-gray-100 dark:bg-gray-800 rounded-full hover:bg-sandal-600 hover:text-white transition-all text-sm">🌓</button>
-                    <button onclick="toggleDir()" class="w-9 h-9 flex items-center justify-center bg-gray-100 dark:bg-gray-800 rounded-full hover:bg-sandal-600 hover:text-white transition-all text-[10px] font-bold uppercase">LTR</button>
-                </div>
-                <div class="flex gap-2 xl:gap-3 mt-2 lg:mt-0">
-                    <a href="login.html"><button class="h-9 px-4 xl:px-5 border-2 border-sandal-600 text-sandal-600 text-xs xl:text-sm font-bold rounded-lg hover:bg-sandal-600 hover:text-white transition-all">Login</button></a>
-                    <a href="book.html"><button class="h-9 px-4 xl:px-5 bg-sandal-600 text-white text-xs xl:text-sm font-bold rounded-lg hover:bg-sandal-700 transition-all">Book!</button></a>
-                </div>
-            </div>
-        </div>
-    </div>
+<nav class="fixed w-full top-0 left-0 backdrop-blur-lg bg-white/80 dark:bg-gray-900/80 shadow-md z-50 transition-all duration-300 border-b border-gray-200/50 dark:border-gray-800/50">
+<div class="max-w-[1440px] mx-auto flex items-center justify-between py-3 px-4 md:px-6 lg:px-8">
+<!-- Logo - Shrinks slightly on smaller laptops -->
+<a class="flex items-center gap-2 hover:opacity-80 transition-opacity flex-shrink-0 z-20" href="index.html">
+<img alt="Artisan Logo" class="w-8 h-8 md:w-10 md:h-10 object-contain" src="assets/logo"/>
+<span class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">ArtWoods</span>
+</a>
+<!-- Mobile Hamburger -->
+<button class="lg:hidden p-2 focus:outline-none z-20" id="menu-btn">
+<svg class="w-8 h-8 text-gray-800 dark:text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<!-- Menu Container -->
+<div class="hidden lg:flex fixed lg:relative top-0 left-0 w-full h-screen lg:h-auto bg-white dark:bg-gray-900 lg:bg-transparent shadow-lg lg:shadow-none items-center justify-center lg:justify-end lg:flex-1 font-semibold p-6 lg:p-0 flex-col lg:flex-row transition-all duration-300" id="menu">
+<!-- Links - Uses 'text-sm' on smaller laptops, 'text-base' on large screens -->
+<div class="flex flex-col lg:flex-row gap-5 xl:gap-8 lg:items-center text-center lg:mr-4 xl:mr-10 text-sm xl:text-base">
+<a class="nav-link hover:text-sandal-600 transition-colors whitespace-nowrap" href="index.html">Home</a>
+<a class="nav-link hover:text-sandal-600 transition-colors whitespace-nowrap" href="home2.html">Home2</a>
+<a class="nav-link hover:text-sandal-600 transition-colors whitespace-nowrap" href="aboutus.html">About Us</a>
+<a class="nav-link hover:text-sandal-600 transition-colors whitespace-nowrap" href="services.html">Services</a>
+<a class="nav-link hover:text-sandal-600 transition-colors whitespace-nowrap" href="gallery.html">Gallery</a>
+<a class="nav-link hover:text-sandal-600 transition-colors whitespace-nowrap" href="pricing.html">Pricing</a>
+<a class="nav-link hover:text-sandal-600 transition-colors whitespace-nowrap" href="contact.html">Contact</a>
+</div>
+<!-- Buttons - Kept compact -->
+<div class="flex flex-col lg:flex-row items-center gap-3 mt-8 lg:mt-0">
+<div class="flex gap-2">
+<button class="w-9 h-9 flex items-center justify-center bg-gray-100 dark:bg-gray-800 rounded-full hover:bg-sandal-600 hover:text-white transition-all text-sm" onclick="toggleTheme()">🌓</button>
+<button class="w-9 h-9 flex items-center justify-center bg-gray-100 dark:bg-gray-800 rounded-full hover:bg-sandal-600 hover:text-white transition-all text-[10px] font-bold uppercase" onclick="toggleDir()">LTR</button>
+</div>
+<div class="flex gap-2 xl:gap-3 mt-2 lg:mt-0">
+<a href="login.html"><button class="h-9 px-4 xl:px-5 border-2 border-sandal-600 text-sandal-600 text-xs xl:text-sm font-bold rounded-full hover:bg-sandal-600 hover:text-white transition-all shadow-lg shadow-sandal-500/30 hover:shadow-sandal-500/50">Login</button></a>
+<a href="book.html"><button class="h-9 px-4 xl:px-5 bg-sandal-600 text-white text-xs xl:text-sm font-bold rounded-full hover:bg-sandal-700 transition-all shadow-lg shadow-sandal-500/30 hover:shadow-sandal-500/50">Contact Us</button></a>
+</div>
+</div>
+</div>
+</div>
 </nav>
-
-
 <script>
     const currentPath = window.location.pathname.split('/').pop();
     document.querySelectorAll('.nav-link').forEach(link => {
@@ -106,575 +102,501 @@
             menu.classList.remove('flex');
         }
     });
-</script> 
+</script>
 <!-- Lifestyle Hero Section -->
 <section class="relative w-full h-[90vh] flex items-center justify-center overflow-hidden transition-colors duration-500">
-    
-    <!-- Background Image -->
-    <img src="assets/hero2" 
-         alt="Beautiful Bespoke Furniture" 
-         class="absolute inset-0 w-full h-full object-cover">
-    
-    <!-- Dark Overlay for Readability -->
-    <div class="absolute inset-0 bg-black/50 dark:bg-black/70 transition-colors duration-500"></div>
-
-    <!-- Hero Content -->
-    <div class="relative z-10 text-center px-6 max-w-4xl">
-        <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white leading-[1.1] mb-8">
+<!-- Background Image -->
+<img alt="Beautiful Bespoke Furniture" class="absolute inset-0 w-full h-full object-cover" src="assets/hero2"/>
+<!-- Dark Overlay for Readability -->
+<div class="absolute inset-0 bg-black/50 dark:bg-black/70 transition-colors duration-500"></div>
+<!-- Hero Content -->
+<div class="relative z-10 text-center max-w-4xl px-4 md:px-6 lg:px-8">
+<h3 class="text-sandal-600 font-bold uppercase tracking-[0.2em] text-sm mb-2">Discover More</h3>
+<h1 class="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white leading-[1.1] mb-8">
             Furniture Designed Around Your Lifestyle
         </h1>
-        <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto leading-relaxed">
+<p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto leading-relaxed">
             From handcrafted dining tables to bespoke wardrobes, we create timeless furniture tailored to your space.
         </p>
-        
-        <!-- CTA Buttons -->
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="contact.html" class="px-8 py-4 bg-sandal-600 text-white font-bold rounded-xl hover:bg-sandal-700 transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-sandal-600/30">
+<!-- CTA Buttons -->
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<a class="px-8 py-4 bg-sandal-600 text-white font-bold rounded-full hover:bg-sandal-700 transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-sandal-600/30" href="contact.html">
                 Start Your Custom Project
             </a>
-            <a href="gallery.html" class="px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/30 text-white font-bold rounded-xl hover:bg-white/20 transition-all transform hover:scale-105 active:scale-95">
+<a class="px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/30 text-white font-bold rounded-xl hover:bg-white/20 transition-all transform hover:scale-105 active:scale-95" href="gallery.html">
                 View Our Collection
             </a>
-        </div>
-    </div>
+</div>
+</div>
 </section>
 <!-- Luxury Collections Section -->
-<section class="py-24 px-6 lg:px-10 bg-white dark:bg-gray-900 transition-colors duration-500">
-    <div class="max-w-[1400px] mx-auto">
-        
-        <!-- Header -->
-        <div class="text-center mb-16">
-            <h3 class="text-sandal-600 font-bold uppercase tracking-widest text-sm mb-2">Portfolio</h3>
-            <h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-900 dark:text-white">Luxury Collections</h2>
-        </div>
-
-        <!-- Collections Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            
-            <!-- Category 1: Living Room -->
-            <a href="gallery.html" class="group relative h-[500px] rounded-3xl overflow-hidden cursor-pointer">
-                <img src="assets/h1" alt="Living Room" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 to-transparent flex flex-col justify-end p-8">
-                    <h4 class="text-white text-2xl font-bold mb-1">Living Room</h4>
-                </div>
-            </a>
-
-            <!-- Category 2: Bedroom -->
-            <a href="gallery.html" class="group relative h-[500px] rounded-3xl overflow-hidden cursor-pointer">
-                <img src="assets/h2" alt="Bedroom" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 to-transparent flex flex-col justify-end p-8">
-                    <h4 class="text-white text-2xl font-bold mb-1">Bedroom</h4>
+<section class="py-24 bg-white dark:bg-gray-900 transition-colors duration-500 px-4 md:px-6 lg:px-8">
+<div class="max-w-[1400px] mx-auto">
+<!-- Header -->
+<div class="text-center mb-16">
+<h3 class="text-sandal-600 font-bold uppercase tracking-[0.2em] text-sm mb-2">Portfolio</h3>
+<h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-900 dark:text-white">Luxury Collections</h2>
+</div>
+<!-- Collections Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Category 1: Living Room -->
+<a class="group relative h-[500px] rounded-3xl overflow-hidden cursor-pointer" href="gallery.html">
+<img alt="Living Room" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/h1"/>
+<div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 to-transparent flex flex-col justify-end p-8">
+<h4 class="text-white text-2xl font-bold mb-1">Living Room</h4>
+</div>
+</a>
+<!-- Category 2: Bedroom -->
+<a class="group relative h-[500px] rounded-3xl overflow-hidden cursor-pointer" href="gallery.html">
+<img alt="Bedroom" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/h2"/>
+<div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 to-transparent flex flex-col justify-end p-8">
+<h4 class="text-white text-2xl font-bold mb-1">Bedroom</h4>
 =                </div>
-            </a>
-
-            <!-- Category 3: Dining -->
-            <a href="gallery.html" class="group relative h-[500px] rounded-3xl overflow-hidden cursor-pointer">
-                <img src="assets/h3" alt="Dining" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 to-transparent flex flex-col justify-end p-8">
-                    <h4 class="text-white text-2xl font-bold mb-1">Dining</h4>
-                </div>
-            </a>
-
-            <!-- Category 4: Office -->
-            <a href="gallery.html" class="group relative h-[500px] rounded-3xl overflow-hidden cursor-pointer">
-                <img src="assets/h4" alt="Office" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 to-transparent flex flex-col justify-end p-8">
-                    <h4 class="text-white text-2xl font-bold mb-1">Office</h4>
-                </div>
-            </a>
-
-            <!-- Category 5: Kitchen -->
-            <a href="gallery.html" class="group relative h-[500px] rounded-3xl overflow-hidden cursor-pointer">
-                <img src="assets/Modular Kitchen" alt="Kitchen" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 to-transparent flex flex-col justify-end p-8">
-                    <h4 class="text-white text-2xl font-bold mb-1">Kitchen</h4>
-                </div>
-            </a>
-
-            <!-- Category 6: Commercial -->
-            <a href="gallery.html" class="group relative h-[500px] rounded-3xl overflow-hidden cursor-pointer">
-                <img src="assets/Custom Furniture Design" alt="Commercial" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 to-transparent flex flex-col justify-end p-8">
-                    <h4 class="text-white text-2xl font-bold mb-1">Commercial</h4>
-                </div>
-            </a>
-
-        </div>
-    </div>
+</a>
+<!-- Category 3: Dining -->
+<a class="group relative h-[500px] rounded-3xl overflow-hidden cursor-pointer" href="gallery.html">
+<img alt="Dining" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/h3"/>
+<div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 to-transparent flex flex-col justify-end p-8">
+<h4 class="text-white text-2xl font-bold mb-1">Dining</h4>
+</div>
+</a>
+<!-- Category 4: Office -->
+<a class="group relative h-[500px] rounded-3xl overflow-hidden cursor-pointer" href="gallery.html">
+<img alt="Office" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/h4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 to-transparent flex flex-col justify-end p-8">
+<h4 class="text-white text-2xl font-bold mb-1">Office</h4>
+</div>
+</a>
+<!-- Category 5: Kitchen -->
+<a class="group relative h-[500px] rounded-3xl overflow-hidden cursor-pointer" href="gallery.html">
+<img alt="Kitchen" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/Modular Kitchen"/>
+<div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 to-transparent flex flex-col justify-end p-8">
+<h4 class="text-white text-2xl font-bold mb-1">Kitchen</h4>
+</div>
+</a>
+<!-- Category 6: Commercial -->
+<a class="group relative h-[500px] rounded-3xl overflow-hidden cursor-pointer" href="gallery.html">
+<img alt="Commercial" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/Custom Furniture Design"/>
+<div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 to-transparent flex flex-col justify-end p-8">
+<h4 class="text-white text-2xl font-bold mb-1">Commercial</h4>
+</div>
+</a>
+</div>
+</div>
 </section>
 <!-- Craftsmanship Section -->
-<section class="py-24 px-6 lg:px-10 bg-gray-50 dark:bg-gray-950 transition-colors duration-500">
-    <div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        
-        <!-- Left Side: Workshop Image -->
-        <div class="relative group">
-            <div class="absolute -top-6 -left-6 w-full h-full border-2 border-sandal-600/30 rounded-3xl group-hover:-translate-x-4 group-hover:-translate-y-4 transition-transform duration-500"></div>
-            <img src="assets/w2" 
-                 alt="Furniture Workshop" 
-                 class="relative w-full h-[500px] md:h-[650px] object-cover rounded-3xl shadow-2xl transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2">
-        </div>
-
-        <!-- Right Side: Content -->
-        <div class="space-y-8">
-            <div>
-                <h3 class="text-sandal-600 font-bold uppercase tracking-widest text-sm mb-2">Our Process</h3>
-                <h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-900 dark:text-white mb-6">Handmade with Precision</h2>
-                <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+<section class="py-24 bg-gray-50 dark:bg-gray-950 transition-colors duration-500 px-4 md:px-6 lg:px-8">
+<div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<!-- Left Side: Workshop Image -->
+<div class="relative group">
+<div class="absolute -top-6 -left-6 w-full h-full border-2 border-sandal-600/30 rounded-3xl group-hover:-translate-x-4 group-hover:-translate-y-4 transition-transform duration-500"></div>
+<img alt="Furniture Workshop" class="relative w-full h-[500px] md:h-[650px] object-cover rounded-3xl shadow-2xl transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2" src="assets/w2"/>
+</div>
+<!-- Right Side: Content -->
+<div class="space-y-8">
+<div>
+<h3 class="text-sandal-600 font-bold uppercase tracking-[0.2em] text-sm mb-2">Our Process</h3>
+<h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-900 dark:text-white mb-6">Handmade with Precision</h2>
+<p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
                     Every piece is built using premium hardwood, expert craftsmanship, and meticulous attention to detail, ensuring furniture that lasts for generations.
                 </p>
-            </div>
-
-            <!-- Highlights Grid -->
-           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-    <!-- Item 1: Premium Materials -->
-    <div class="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 hover:border-sandal-500 transition-all group">
-        <div class="text-sandal-600 w-8 h-8 flex items-center justify-center">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 21.375H6.375a1.125 1.125 0 01-1.125-1.125v-13.5A1.125 1.125 0 016.375 5.5H16.5a1.125 1.125 0 011.125 1.125v7.5"></path></svg>
-        </div>
-        <span class="font-bold text-gray-900 dark:text-white">Premium Materials</span>
-    </div>
-
-    <!-- Item 2: Skilled Artisans -->
-    <div class="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 hover:border-sandal-500 transition-all group">
-        <div class="text-sandal-600 w-8 h-8 flex items-center justify-center">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"></path></svg>
-        </div>
-        <span class="font-bold text-gray-900 dark:text-white">Skilled Artisans</span>
-    </div>
-
-    <!-- Item 3: Modern Machinery -->
-    <div class="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 hover:border-sandal-500 transition-all group">
-        <div class="text-sandal-600 w-8 h-8 flex items-center justify-center">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z"></path></svg>
-        </div>
-        <span class="font-bold text-gray-900 dark:text-white">Modern Machinery</span>
-    </div>
-
-    <!-- Item 4: Hand Finished -->
-    <div class="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 hover:border-sandal-500 transition-all group">
-        <div class="text-sandal-600 w-8 h-8 flex items-center justify-center">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m5.043 4.566a3 3 0 01-5.78-1.128 2.25 2.25 0 012.4-2.245 4.5 4.5 0 018.4 2.245c0 .399-.078.78-.22 1.128zm0 0a15.998 15.998 0 01-3.388-1.62m-6.75-9.75a3 3 0 100 6 3 3 0 000-6z"></path></svg>
-        </div>
-        <span class="font-bold text-gray-900 dark:text-white">Hand Finished</span>
-    </div>
-
-    <!-- Item 5: Quality Checked -->
-    <div class="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 hover:border-sandal-500 transition-all group">
-        <div class="text-sandal-600 w-8 h-8 flex items-center justify-center">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 0121 12z"></path></svg>
-        </div>
-        <span class="font-bold text-gray-900 dark:text-white">Quality Checked</span>
-    </div>
-
-    <!-- Item 6: On-Time Delivery -->
-    <div class="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 hover:border-sandal-500 transition-all group">
-        <div class="text-sandal-600 w-8 h-8 flex items-center justify-center">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-        </div>
-        <span class="font-bold text-gray-900 dark:text-white">On-Time Delivery</span>
-    </div>
 </div>
-        </div>
-
-    </div>
+<!-- Highlights Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Item 1: Premium Materials -->
+<div class="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 hover:border-sandal-500 transition-all group">
+<div class="text-sandal-600 w-8 h-8 flex items-center justify-center">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 21.375H6.375a1.125 1.125 0 01-1.125-1.125v-13.5A1.125 1.125 0 016.375 5.5H16.5a1.125 1.125 0 011.125 1.125v7.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+<span class="font-bold text-gray-900 dark:text-white">Premium Materials</span>
+</div>
+<!-- Item 2: Skilled Artisans -->
+<div class="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 hover:border-sandal-500 transition-all group">
+<div class="text-sandal-600 w-8 h-8 flex items-center justify-center">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+<span class="font-bold text-gray-900 dark:text-white">Skilled Artisans</span>
+</div>
+<!-- Item 3: Modern Machinery -->
+<div class="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 hover:border-sandal-500 transition-all group">
+<div class="text-sandal-600 w-8 h-8 flex items-center justify-center">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+<span class="font-bold text-gray-900 dark:text-white">Modern Machinery</span>
+</div>
+<!-- Item 4: Hand Finished -->
+<div class="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 hover:border-sandal-500 transition-all group">
+<div class="text-sandal-600 w-8 h-8 flex items-center justify-center">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m5.043 4.566a3 3 0 01-5.78-1.128 2.25 2.25 0 012.4-2.245 4.5 4.5 0 018.4 2.245c0 .399-.078.78-.22 1.128zm0 0a15.998 15.998 0 01-3.388-1.62m-6.75-9.75a3 3 0 100 6 3 3 0 000-6z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+<span class="font-bold text-gray-900 dark:text-white">Hand Finished</span>
+</div>
+<!-- Item 5: Quality Checked -->
+<div class="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 hover:border-sandal-500 transition-all group">
+<div class="text-sandal-600 w-8 h-8 flex items-center justify-center">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 0121 12z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+<span class="font-bold text-gray-900 dark:text-white">Quality Checked</span>
+</div>
+<!-- Item 6: On-Time Delivery -->
+<div class="flex items-center gap-4 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 hover:border-sandal-500 transition-all group">
+<div class="text-sandal-600 w-8 h-8 flex items-center justify-center">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+<span class="font-bold text-gray-900 dark:text-white">On-Time Delivery</span>
+</div>
+</div>
+</div>
+</div>
 </section>
-<section class="py-20 px-6 lg:px-10 bg-stone-50 dark:bg-gray-900 transition-colors duration-500">
-    <div class="max-w-[1400px] mx-auto">
-        
-        <!-- Header -->
-        <div class="text-center mb-16">
-            <h3 class="text-sandal-600 font-bold uppercase tracking-widest text-sm mb-2">Materials</h3>
-            <h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-900 dark:text-white">Wood Types We Use</h2>
-        </div>
-
-        <!-- Grid Container -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            
-            <!-- Wood Card Component -->
-            <!-- We define 6 cards with consistent sizing -->
-            
-            <!-- 1. Teak Wood -->
-            <div class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500">
-                <img src="assets/Teak Wood" alt="Teak Wood" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-8">
-                    <h4 class="text-2xl font-bold text-white mb-1 group-hover:text-sandal-500 transition-colors">Teak Wood</h4>
-                    <p class="text-stone-300 text-sm">Highly durable, water-resistant, and rich in natural oils.</p>
-                </div>
-            </div>
-
-            <!-- 2. Oak -->
-            <div class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500">
-                <img src="assets/Oak" alt="Oak Wood" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-8">
-                    <h4 class="text-2xl font-bold text-white mb-1 group-hover:text-sandal-500 transition-colors">Oak</h4>
-                    <p class="text-stone-300 text-sm">Renowned for its strength, durability, and classic patterns.</p>
-                </div>
-            </div>
-
-            <!-- 3. Walnut -->
-            <div class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500">
-                <img src="assets/Walnut" alt="Walnut Wood" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-8">
-                    <h4 class="text-2xl font-bold text-white mb-1 group-hover:text-sandal-500 transition-colors">Walnut</h4>
-                    <p class="text-stone-300 text-sm">Elegant dark hues with a smooth, luxurious finish.</p>
-                </div>
-            </div>
-
-            <!-- 4. Sheesham -->
-            <div class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500">
-                <img src="assets/Sheesham" alt="Sheesham Wood" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-8">
-                    <h4 class="text-2xl font-bold text-white mb-1 group-hover:text-sandal-500 transition-colors">Sheesham</h4>
-                    <p class="text-stone-300 text-sm">Strong, decay-resistant, and known for its beautiful chestnut.</p>
-                </div>
-            </div>
-
-            <!-- 5. Ash Wood -->
-            <div class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500">
-                <img src="assets/Ash Wood" alt="Ash Wood" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-8">
-                    <h4 class="text-2xl font-bold text-white mb-1 group-hover:text-sandal-500 transition-colors">Ash Wood</h4>
-                    <p class="text-stone-300 text-sm">Flexible and shock-resistant, perfect for contemporary.</p>
-                </div>
-            </div>
-
-            <!-- 6. Pine -->
-            <div class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500">
-                <img src="assets/Pine" alt="Pine Wood" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-8">
-                    <h4 class="text-2xl font-bold text-white mb-1 group-hover:text-sandal-500 transition-colors">Pine</h4>
-                    <p class="text-stone-300 text-sm">Lightweight, affordable, and ideal for rustic, cozy furniture.</p>
-                </div>
-            </div>
-
-        </div>
-    </div>
+<section class="py-20 bg-stone-50 dark:bg-gray-900 transition-colors duration-500 px-4 md:px-6 lg:px-8">
+<div class="max-w-[1400px] mx-auto">
+<!-- Header -->
+<div class="text-center mb-16">
+<h3 class="text-sandal-600 font-bold uppercase tracking-[0.2em] text-sm mb-2">Materials</h3>
+<h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-900 dark:text-white">Wood Types We Use</h2>
+</div>
+<!-- Grid Container -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Wood Card Component -->
+<!-- We define 6 cards with consistent sizing -->
+<!-- 1. Teak Wood -->
+<div class="group relative h-72 rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500">
+<img alt="Teak Wood" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/Teak Wood"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-8">
+<h4 class="text-2xl font-bold text-white mb-1 group-hover:text-sandal-500 transition-colors">Teak Wood</h4>
+<p class="text-stone-300 text-sm">Highly durable, water-resistant, and rich in natural oils.</p>
+</div>
+</div>
+<!-- 2. Oak -->
+<div class="group relative h-72 rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500">
+<img alt="Oak Wood" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/Oak"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-8">
+<h4 class="text-2xl font-bold text-white mb-1 group-hover:text-sandal-500 transition-colors">Oak</h4>
+<p class="text-stone-300 text-sm">Renowned for its strength, durability, and classic patterns.</p>
+</div>
+</div>
+<!-- 3. Walnut -->
+<div class="group relative h-72 rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500">
+<img alt="Walnut Wood" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/Walnut"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-8">
+<h4 class="text-2xl font-bold text-white mb-1 group-hover:text-sandal-500 transition-colors">Walnut</h4>
+<p class="text-stone-300 text-sm">Elegant dark hues with a smooth, luxurious finish.</p>
+</div>
+</div>
+<!-- 4. Sheesham -->
+<div class="group relative h-72 rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500">
+<img alt="Sheesham Wood" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/Sheesham"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-8">
+<h4 class="text-2xl font-bold text-white mb-1 group-hover:text-sandal-500 transition-colors">Sheesham</h4>
+<p class="text-stone-300 text-sm">Strong, decay-resistant, and known for its beautiful chestnut.</p>
+</div>
+</div>
+<!-- 5. Ash Wood -->
+<div class="group relative h-72 rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500">
+<img alt="Ash Wood" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/Ash Wood"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-8">
+<h4 class="text-2xl font-bold text-white mb-1 group-hover:text-sandal-500 transition-colors">Ash Wood</h4>
+<p class="text-stone-300 text-sm">Flexible and shock-resistant, perfect for contemporary.</p>
+</div>
+</div>
+<!-- 6. Pine -->
+<div class="group relative h-72 rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500">
+<img alt="Pine Wood" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/Pine"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-8">
+<h4 class="text-2xl font-bold text-white mb-1 group-hover:text-sandal-500 transition-colors">Pine</h4>
+<p class="text-stone-300 text-sm">Lightweight, affordable, and ideal for rustic, cozy furniture.</p>
+</div>
+</div>
+</div>
+</div>
 </section>
 <!-- Workshop Behind the Scenes Section -->
-<section class="py-20 px-6 lg:px-10 bg-white dark:bg-gray-900 transition-colors duration-500">
-    <div class="max-w-[1400px] mx-auto">
-        
-        <!-- Header -->
-        <div class="text-center mb-16">
-            <h3 class="text-sandal-600 font-bold uppercase tracking-widest text-sm mb-2">Behind the Scenes</h3>
-            <h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-900 dark:text-white">Our Workshop Mastery</h2>
-        </div>
-
-        <!-- 6-Card Responsive Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            
-            <!-- Card 1: Cutting -->
-            <div class="group relative h-80 rounded-3xl overflow-hidden shadow-lg cursor-pointer">
-                <img src="assets/g12" alt="Cutting" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <h4 class="text-white text-2xl font-bold border-b-2 border-sandal-500 pb-2">Cutting</h4>
-                </div>
-            </div>
-
-            <!-- Card 2: Sanding -->
-            <div class="group relative h-80 rounded-3xl overflow-hidden shadow-lg cursor-pointer">
-                <img src="assets/g13" alt="Sanding" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <h4 class="text-white text-2xl font-bold border-b-2 border-sandal-500 pb-2">Sanding</h4>
-                </div>
-            </div>
-
-            <!-- Card 3: Assembly -->
-            <div class="group relative h-80 rounded-3xl overflow-hidden shadow-lg cursor-pointer">
-                <img src="assets/g14" alt="Assembly" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <h4 class="text-white text-2xl font-bold border-b-2 border-sandal-500 pb-2">Assembly</h4>
-                </div>
-            </div>
-
-            <!-- Card 4: Polishing -->
-            <div class="group relative h-80 rounded-3xl overflow-hidden shadow-lg cursor-pointer">
-                <img src="assets/g15" alt="Polishing" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <h4 class="text-white text-2xl font-bold border-b-2 border-sandal-500 pb-2">Polishing</h4>
-                </div>
-            </div>
-
-            <!-- Card 5: Quality Inspection -->
-            <div class="group relative h-80 rounded-3xl overflow-hidden shadow-lg cursor-pointer">
-                <img src="assets/g16" alt="Inspection" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <h4 class="text-white text-2xl font-bold border-b-2 border-sandal-500 pb-2">Inspection</h4>
-                </div>
-            </div>
-
-            <!-- Card 6: Packaging -->
-            <div class="group relative h-80 rounded-3xl overflow-hidden shadow-lg cursor-pointer">
-                <img src="assets/g17" alt="Packaging" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <h4 class="text-white text-2xl font-bold border-b-2 border-sandal-500 pb-2">Packaging</h4>
-                </div>
-            </div>
-
-        </div>
-    </div>
+<section class="py-20 bg-white dark:bg-gray-900 transition-colors duration-500 px-4 md:px-6 lg:px-8">
+<div class="max-w-[1400px] mx-auto">
+<!-- Header -->
+<div class="text-center mb-16">
+<h3 class="text-sandal-600 font-bold uppercase tracking-[0.2em] text-sm mb-2">Behind the Scenes</h3>
+<h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-900 dark:text-white">Our Workshop Mastery</h2>
+</div>
+<!-- 6-Card Responsive Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1: Cutting -->
+<div class="group relative h-80 rounded-3xl overflow-hidden shadow-lg cursor-pointer">
+<img alt="Cutting" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/g12"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+<h4 class="text-white text-2xl font-bold border-b-2 border-sandal-500 pb-2">Cutting</h4>
+</div>
+</div>
+<!-- Card 2: Sanding -->
+<div class="group relative h-80 rounded-3xl overflow-hidden shadow-lg cursor-pointer">
+<img alt="Sanding" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/g13"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+<h4 class="text-white text-2xl font-bold border-b-2 border-sandal-500 pb-2">Sanding</h4>
+</div>
+</div>
+<!-- Card 3: Assembly -->
+<div class="group relative h-80 rounded-3xl overflow-hidden shadow-lg cursor-pointer">
+<img alt="Assembly" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/g14"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+<h4 class="text-white text-2xl font-bold border-b-2 border-sandal-500 pb-2">Assembly</h4>
+</div>
+</div>
+<!-- Card 4: Polishing -->
+<div class="group relative h-80 rounded-3xl overflow-hidden shadow-lg cursor-pointer">
+<img alt="Polishing" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/g15"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+<h4 class="text-white text-2xl font-bold border-b-2 border-sandal-500 pb-2">Polishing</h4>
+</div>
+</div>
+<!-- Card 5: Quality Inspection -->
+<div class="group relative h-80 rounded-3xl overflow-hidden shadow-lg cursor-pointer">
+<img alt="Inspection" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/g16"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+<h4 class="text-white text-2xl font-bold border-b-2 border-sandal-500 pb-2">Inspection</h4>
+</div>
+</div>
+<!-- Card 6: Packaging -->
+<div class="group relative h-80 rounded-3xl overflow-hidden shadow-lg cursor-pointer">
+<img alt="Packaging" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/g17"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+<h4 class="text-white text-2xl font-bold border-b-2 border-sandal-500 pb-2">Packaging</h4>
+</div>
+</div>
+</div>
+</div>
 </section>
 <!-- Interior Inspiration Section -->
-<section class="py-24 px-6 lg:px-10 bg-gray-50 dark:bg-gray-900 transition-colors duration-500">
-    <div class="max-w-[1400px] mx-auto">
-        
-        <!-- Header -->
-        <div class="text-center mb-16">
-            <h3 class="text-sandal-600 font-bold uppercase tracking-widest text-sm mb-2">Portfolio</h3>
-            <h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-900 dark:text-white">Interior Inspiration</h2>
-        </div>
-
-        <!-- Inspiration Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            
-            <!-- Living Room -->
-            <a href="#" class="group relative h-[550px] rounded-3xl overflow-hidden cursor-pointer shadow-lg">
-                <img src="assets/h6" alt="Living Room" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end transition-transform duration-500 group-hover:translate-y-0 translate-y-4">
-                    <h4 class="text-white text-2xl font-bold mb-1">Living Room</h4>
-                </div>
-            </a>
-
-            <!-- Bedroom -->
-            <a href="#" class="group relative h-[550px] rounded-3xl overflow-hidden cursor-pointer shadow-lg">
-                <img src="assets/h7" alt="Bedroom" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end transition-transform duration-500 group-hover:translate-y-0 translate-y-4">
-                    <h4 class="text-white text-2xl font-bold mb-1">Bedroom</h4>
-                </div>
-            </a>
-
-            <!-- Dining Room -->
-            <a href="#" class="group relative h-[550px] rounded-3xl overflow-hidden cursor-pointer shadow-lg">
-                <img src="assets/h8" alt="Dining Room" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end transition-transform duration-500 group-hover:translate-y-0 translate-y-4">
-                    <h4 class="text-white text-2xl font-bold mb-1">Dining Room</h4>
-                </div>
-            </a>
-
-            <!-- Kitchen -->
-            <a href="#" class="group relative h-[550px] rounded-3xl overflow-hidden cursor-pointer shadow-lg">
-                <img src="assets/Kitchen Cabinets" alt="Kitchen" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end transition-transform duration-500 group-hover:translate-y-0 translate-y-4">
-                    <h4 class="text-white text-2xl font-bold mb-1">Kitchen</h4>
-                </div>
-            </a>
-
-        </div>
-    </div>
+<section class="py-24 bg-gray-50 dark:bg-gray-900 transition-colors duration-500 px-4 md:px-6 lg:px-8">
+<div class="max-w-[1400px] mx-auto">
+<!-- Header -->
+<div class="text-center mb-16">
+<h3 class="text-sandal-600 font-bold uppercase tracking-[0.2em] text-sm mb-2">Portfolio</h3>
+<h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-900 dark:text-white">Interior Inspiration</h2>
+</div>
+<!-- Inspiration Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Living Room -->
+<a class="group relative h-[550px] rounded-3xl overflow-hidden cursor-pointer shadow-lg" href="#">
+<img alt="Living Room" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/h6"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end transition-transform duration-500 group-hover:translate-y-0 translate-y-4">
+<h4 class="text-white text-2xl font-bold mb-1">Living Room</h4>
+</div>
+</a>
+<!-- Bedroom -->
+<a class="group relative h-[550px] rounded-3xl overflow-hidden cursor-pointer shadow-lg" href="#">
+<img alt="Bedroom" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/h7"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end transition-transform duration-500 group-hover:translate-y-0 translate-y-4">
+<h4 class="text-white text-2xl font-bold mb-1">Bedroom</h4>
+</div>
+</a>
+<!-- Dining Room -->
+<a class="group relative h-[550px] rounded-3xl overflow-hidden cursor-pointer shadow-lg" href="#">
+<img alt="Dining Room" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/h8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end transition-transform duration-500 group-hover:translate-y-0 translate-y-4">
+<h4 class="text-white text-2xl font-bold mb-1">Dining Room</h4>
+</div>
+</a>
+<!-- Kitchen -->
+<a class="group relative h-[550px] rounded-3xl overflow-hidden cursor-pointer shadow-lg" href="#">
+<img alt="Kitchen" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/Kitchen Cabinets"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end transition-transform duration-500 group-hover:translate-y-0 translate-y-4">
+<h4 class="text-white text-2xl font-bold mb-1">Kitchen</h4>
+</div>
+</a>
+</div>
+</div>
 </section>
-
 <!-- Pricing Section -->
-<section class="py-24 px-6 lg:px-10 bg-gray-50 dark:bg-gray-900 transition-colors duration-500">
-    <div class="max-w-[1200px] mx-auto">
-        
-        <!-- Header -->
-        <div class="text-center mb-16">
-            <h3 class="text-sandal-600 font-bold uppercase tracking-widest text-sm mb-2">Pricing Plans</h3>
-            <h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-900 dark:text-white">Choose Your Growth Plan</h2>
-        </div>
-
-        <!-- Pricing Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
-            
-            <!-- Basic Plan -->
-            <div class="p-8 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 hover:border-sandal-500 transition-all duration-300 shadow-sm">
-                <h4 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Starter</h4>
-                <p class="text-gray-500 dark:text-gray-400 mb-6">Perfect for small projects</p>
-                <div class="text-4xl font-bold text-gray-900 dark:text-white mb-6">₹15,000</div>
-                <ul class="space-y-4 mb-8 text-gray-600 dark:text-gray-400">
-                    <li>✔ Basic Consultation</li>
-                    <li>✔ 2D Layout Design</li>
-                    <li>✔ Standard Materials</li>
-                    <li>✔ 1 Year Warranty</li>
-                </ul>
-                <a href="#" class="block text-center py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl font-bold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">Select Plan</a>
-            </div>
-
-            <!-- Pro Plan (Featured) -->
-            <div class="p-8 rounded-3xl bg-white dark:bg-gray-900 border-2 border-sandal-600 shadow-xl relative scale-105">
-                <div class="absolute top-0 right-0 bg-sandal-600 text-white px-4 py-1 rounded-bl-xl rounded-tr-2xl text-xs font-bold uppercase">Popular</div>
-                <h4 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Professional</h4>
-                <p class="text-gray-500 dark:text-gray-400 mb-6">For complete home makeovers</p>
-                <div class="text-4xl font-bold text-gray-900 dark:text-white mb-6">₹45,000</div>
-                <ul class="space-y-4 mb-8 text-gray-600 dark:text-gray-400">
-                    <li>✔ 3D Renderings</li>
-                    <li>✔ Premium Materials</li>
-                    <li>✔ Modular Installation</li>
-                    <li>✔ 5 Year Warranty</li>
-                </ul>
-                <a href="#" class="block text-center py-3 bg-sandal-600 text-white rounded-xl font-bold hover:bg-sandal-700 transition-colors shadow-lg shadow-sandal-600/20">Select Plan</a>
-            </div>
-
-            <!-- Enterprise Plan -->
-            <div class="p-8 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 hover:border-sandal-500 transition-all duration-300 shadow-sm">
-                <h4 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Enterprise</h4>
-                <p class="text-gray-500 dark:text-gray-400 mb-6">For commercial spaces</p>
-                <div class="text-4xl font-bold text-gray-900 dark:text-white mb-6">₹95,000</div>
-                <ul class="space-y-4 mb-8 text-gray-600 dark:text-gray-400">
-                    <li>✔ Full Project Management</li>
-                    <li>✔ Custom Engineering</li>
-                    <li>✔ Lifetime Support</li>
-                    <li>✔ 10 Year Warranty</li>
-                </ul>
-                <a href="#" class="block text-center py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl font-bold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">Select Plan</a>
-            </div>
-
-        </div>
-    </div>
+<section class="py-24 bg-gray-50 dark:bg-gray-900 transition-colors duration-500 px-4 md:px-6 lg:px-8">
+<div class="max-w-[1200px] mx-auto">
+<!-- Header -->
+<div class="text-center mb-16">
+<h3 class="text-sandal-600 font-bold uppercase tracking-[0.2em] text-sm mb-2">Pricing Plans</h3>
+<h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-900 dark:text-white">Choose Your Growth Plan</h2>
+</div>
+<!-- Pricing Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+<!-- Basic Plan -->
+<div class="p-8 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 hover:border-sandal-500 transition-all duration-300 shadow-sm">
+<h4 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Starter</h4>
+<p class="text-gray-500 dark:text-gray-400 mb-6">Perfect for small projects</p>
+<div class="text-4xl font-bold text-gray-900 dark:text-white mb-6">₹15,000</div>
+<ul class="space-y-4 mb-8 text-gray-600 dark:text-gray-400">
+<li>✔ Basic Consultation</li>
+<li>✔ 2D Layout Design</li>
+<li>✔ Standard Materials</li>
+<li>✔ 1 Year Warranty</li>
+</ul>
+<a class="block text-center py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl font-bold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" href="#">Select Plan</a>
+</div>
+<!-- Pro Plan (Featured) -->
+<div class="p-8 rounded-3xl bg-white dark:bg-gray-900 border-2 border-sandal-600 shadow-xl relative scale-105">
+<div class="absolute top-0 right-0 bg-sandal-600 text-white px-4 py-1 rounded-bl-xl rounded-tr-2xl text-xs font-bold uppercase shadow-lg shadow-sandal-500/30 hover:shadow-sandal-500/50">Popular</div>
+<h4 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Professional</h4>
+<p class="text-gray-500 dark:text-gray-400 mb-6">For complete home makeovers</p>
+<div class="text-4xl font-bold text-gray-900 dark:text-white mb-6">₹45,000</div>
+<ul class="space-y-4 mb-8 text-gray-600 dark:text-gray-400">
+<li>✔ 3D Renderings</li>
+<li>✔ Premium Materials</li>
+<li>✔ Modular Installation</li>
+<li>✔ 5 Year Warranty</li>
+</ul>
+<a class="block text-center py-3 bg-sandal-600 text-white rounded-xl font-bold hover:bg-sandal-700 transition-colors shadow-lg shadow-sandal-600/20" href="#">Select Plan</a>
+</div>
+<!-- Enterprise Plan -->
+<div class="p-8 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 hover:border-sandal-500 transition-all duration-300 shadow-sm">
+<h4 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Enterprise</h4>
+<p class="text-gray-500 dark:text-gray-400 mb-6">For commercial spaces</p>
+<div class="text-4xl font-bold text-gray-900 dark:text-white mb-6">₹95,000</div>
+<ul class="space-y-4 mb-8 text-gray-600 dark:text-gray-400">
+<li>✔ Full Project Management</li>
+<li>✔ Custom Engineering</li>
+<li>✔ Lifetime Support</li>
+<li>✔ 10 Year Warranty</li>
+</ul>
+<a class="block text-center py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl font-bold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" href="#">Select Plan</a>
+</div>
+</div>
+</div>
 </section>
 <!-- Testimonials Section -->
-<section class="py-20 px-6 lg:px-10 bg-stone-50 dark:bg-gray-900 transition-colors duration-500">
-    <div class="max-w-[1400px] mx-auto">
-        
-        <!-- Header -->
-        <div class="text-center mb-16">
-            <h3 class="text-sandal-600 font-bold uppercase tracking-widest text-sm mb-2">Testimonials</h3>
-            <h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-900 dark:text-white">What Our Clients Say</h2>
-        </div>
-
-        <!-- Grid Container -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            
-            <!-- Testimonial Card 1 -->
-            <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-transparent hover:border-sandal-600 group">
-                <div class="flex items-center gap-4 mb-6">
-                    <img src="assets/t1" alt="Client" class="w-16 h-16 rounded-full object-cover border-2 border-sandal-600">
-                    <div>
-                        <h4 class="font-bold text-gray-900 dark:text-white">Arjun Mehta</h4>
-                        <p class="text-sandal-600 text-sm">Luxury Villa Owner</p>
-                    </div>
-                </div>
-                <p class="text-gray-600 dark:text-gray-400 italic mb-4">"The craftsmanship is unparalleled. My dining set is the of my home now."</p>
-                <div class="text-amber-400 text-lg">★★★★★</div>
-            </div>
-
-            <!-- Testimonial Card 2 -->
-            <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-transparent hover:border-sandal-600 group">
-                <div class="flex items-center gap-4 mb-6">
-                    <img src="assets/t3" alt="Client" class="w-16 h-16 rounded-full object-cover border-2 border-sandal-600">
-                    <div>
-                        <h4 class="font-bold text-gray-900 dark:text-white">Priya Sharma</h4>
-                        <p class="text-sandal-600 text-sm">Interior Designer</p>
-                    </div>
-                </div>
-                <p class="text-gray-600 dark:text-gray-400 italic mb-4">"Professional service and flawless installation. Highly for custom work."</p>
-                <div class="text-amber-400 text-lg">★★★★★</div>
-            </div>
-
-            <!-- Testimonial Card 3 -->
-            <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-transparent hover:border-sandal-600 group">
-                <div class="flex items-center gap-4 mb-6">
-                    <img src="assets/t2" alt="Client" class="w-16 h-16 rounded-full object-cover border-2 border-sandal-600">
-                    <div>
-                        <h4 class="font-bold text-gray-900 dark:text-white">Vikram Singh</h4>
-                        <p class="text-sandal-600 text-sm">Corporate Client</p>
-                    </div>
-                </div>
-                <p class="text-gray-600 dark:text-gray-400 italic mb-4">"Delivered our office furniture on time and the quality exceeded our expectations."</p>
-                <div class="text-amber-400 text-lg">★★★★★</div>
-            </div>
-
-            <!-- Testimonial Card 4 -->
-            <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-transparent hover:border-sandal-600 group">
-                <div class="flex items-center gap-4 mb-6">
-                    <img src="assets/t4" alt="Client" class="w-16 h-16 rounded-full object-cover border-2 border-sandal-600">
-                    <div>
-                        <h4 class="font-bold text-gray-900 dark:text-white">Ananya Reddy</h4>
-                        <p class="text-sandal-600 text-sm">Homeowner Person</p>
-                    </div>
-                </div>
-                <p class="text-gray-600 dark:text-gray-400 italic mb-4">"From sketch to reality, the journey was seamless. They truly care about the details."</p>
-                <div class="text-amber-400 text-lg">★★★★★</div>
-            </div>
-
-        </div>
-    </div>
+<section class="py-20 bg-stone-50 dark:bg-gray-900 transition-colors duration-500 px-4 md:px-6 lg:px-8">
+<div class="max-w-[1400px] mx-auto">
+<!-- Header -->
+<div class="text-center mb-16">
+<h3 class="text-sandal-600 font-bold uppercase tracking-[0.2em] text-sm mb-2">Testimonials</h3>
+<h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-900 dark:text-white">What Our Clients Say</h2>
+</div>
+<!-- Grid Container -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Testimonial Card 1 -->
+<div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-transparent hover:border-sandal-600 group">
+<div class="flex items-center gap-4 mb-6">
+<img alt="Client" class="w-16 h-16 rounded-full object-cover border-2 border-sandal-600" src="assets/t1"/>
+<div>
+<h4 class="font-bold text-gray-900 dark:text-white">Arjun Mehta</h4>
+<p class="text-sandal-600 text-sm">Luxury Villa Owner</p>
+</div>
+</div>
+<p class="text-gray-600 dark:text-gray-400 italic mb-4">"The craftsmanship is unparalleled. My dining set is the of my home now."</p>
+<div class="text-amber-400 text-lg">★★★★★</div>
+</div>
+<!-- Testimonial Card 2 -->
+<div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-transparent hover:border-sandal-600 group">
+<div class="flex items-center gap-4 mb-6">
+<img alt="Client" class="w-16 h-16 rounded-full object-cover border-2 border-sandal-600" src="assets/t3"/>
+<div>
+<h4 class="font-bold text-gray-900 dark:text-white">Priya Sharma</h4>
+<p class="text-sandal-600 text-sm">Interior Designer</p>
+</div>
+</div>
+<p class="text-gray-600 dark:text-gray-400 italic mb-4">"Professional Interior Designerservice and flawless installation. Highly for custom work."</p>
+<div class="text-amber-400 text-lg">★★★★★</div>
+</div>
+<!-- Testimonial Card 3 -->
+<div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-transparent hover:border-sandal-600 group">
+<div class="flex items-center gap-4 mb-6">
+<img alt="Client" class="w-16 h-16 rounded-full object-cover border-2 border-sandal-600" src="assets/t2"/>
+<div>
+<h4 class="font-bold text-gray-900 dark:text-white">Vikram Singh</h4>
+<p class="text-sandal-600 text-sm">Corporate Client</p>
+</div>
+</div>
+<p class="text-gray-600 dark:text-gray-400 italic mb-4">"Delivered our office furniture on time and the quality exceeded our expectations."</p>
+<div class="text-amber-400 text-lg">★★★★★</div>
+</div>
+<!-- Testimonial Card 4 -->
+<div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-transparent hover:border-sandal-600 group">
+<div class="flex items-center gap-4 mb-6">
+<img alt="Client" class="w-16 h-16 rounded-full object-cover border-2 border-sandal-600" src="assets/t4"/>
+<div>
+<h4 class="font-bold text-gray-900 dark:text-white">Ananya Reddy</h4>
+<p class="text-sandal-600 text-sm">Homeowner Person</p>
+</div>
+</div>
+<p class="text-gray-600 dark:text-gray-400 italic mb-4">"From sketch to reality, the journey was seamless. They truly care about the details."</p>
+<div class="text-amber-400 text-lg">★★★★★</div>
+</div>
+</div>
+</div>
 </section>
 <!-- Final CTA Section -->
-<section class="py-24 px-6 lg:px-10 bg-white dark:bg-gray-900 transition-colors duration-500">
-    <div class="max-w-5xl mx-auto">
-        
-        <!-- CTA Container -->
-        <div class="relative bg-gray-50 dark:bg-gray-900 rounded-[3rem] p-12 md:p-20 text-center border border-gray-100 dark:border-gray-800 shadow-2xl overflow-hidden group">
-            
-            <!-- Subtle Decorative Glow -->
-            <div class="absolute inset-0 bg-gradient-to-tr from-sandal-100/50 to-transparent dark:from-sandal-900/10 dark:to-transparent opacity-50"></div>
-
-            <div class="relative z-10">
-                <h2 class="text-3xl md:text-6xl font-serif font-bold text-gray-900 dark:text-white mb-8 leading-tight">
+<section class="py-24 bg-white dark:bg-gray-900 transition-colors duration-500 px-4 md:px-6 lg:px-8">
+<div class="max-w-5xl mx-auto">
+<!-- CTA Container -->
+<div class="relative bg-gray-50 dark:bg-gray-900 rounded-[3rem] p-12 md:p-20 text-center border border-gray-100 dark:border-gray-800 shadow-2xl overflow-hidden group">
+<!-- Subtle Decorative Glow -->
+<div class="absolute inset-0 bg-gradient-to-tr from-sandal-100/50 to-transparent dark:from-sandal-900/10 dark:to-transparent opacity-50"></div>
+<div class="relative z-10">
+<h3 class="text-sandal-600 font-bold uppercase tracking-[0.2em] text-sm mb-2">Discover More</h3>
+<h2 class="text-3xl md:text-6xl font-serif font-bold text-gray-900 dark:text-white mb-8 leading-tight">
                     Ready to Create Furniture That's Uniquely Yours?
                 </h2>
-                
-                <p class="text-lg md:text-2xl text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
+<p class="text-lg md:text-2xl text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
                     From concept to installation, we'll help you bring your vision to life with handcrafted furniture made to last.
                 </p>
-
-                <!-- Buttons -->
-                <div class="flex flex-col sm:flex-row gap-6 justify-center">
-                    <a href="contact.html" class="px-10 py-5 bg-sandal-600 text-white font-bold rounded-2xl hover:bg-sandal-700 transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-sandal-600/30">
-                        Request a Free Quote
+<!-- Buttons -->
+<div class="flex flex-col sm:flex-row gap-6 justify-center">
+<a class="px-10 py-5 bg-sandal-600 text-white font-bold rounded-2xl hover:bg-sandal-700 transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-sandal-600/30" href="contact.html">
+                        Request Pricing
                     </a>
-                    <a href="book.html" class="px-10 py-5 bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white font-bold rounded-2xl hover:border-sandal-600 hover:text-sandal-600 transition-all transform hover:scale-105 active:scale-95">
-                        Book a Design Consultation
+<a class="px-10 py-5 bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white font-bold rounded-3xl border border-gray-100 dark:border-gray-800 hover:border-sandal-600 hover:text-sandal-600 transition-all transform hover:scale-105 active:scale-95 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-xl" href="book.html">
+                        Discuss Your Project
                     </a>
-                </div>
-            </div>
-            
-        </div>
-    </div>
+</div>
+</div>
+</div>
+</div>
 </section>
-  <footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
-    <div class="container mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-            <div class="space-y-4">
-                  <a href="index.html" class="flex items-center gap-2 hover:opacity-80 transition-opacity flex-shrink-0">
-        <img src="assets/logo" alt="Crane Logo" class="w-10 h-10 object-contain dark:invert">
-        <span class="text-2xl font-bold text-white dark:text-white">ArtWoods</span>
-    </a> 
-                <p class="text-sm">Global leader in industrial crane rentals and heavy logistics solutions. Reliable, safe, and efficient.</p>
-                <div class="flex gap-4 pt-2">
-                    <a href="#" class="hover:text-sandal-500 transition-colors"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5c0-1.98 1.48-3.5 3.5-3.5 1.05 0 2.05.05 2.05.05V9h-1.16c-.95 0-1.11.45-1.11 1.1V12h2.5l-.5 3h-2v6.8c4.56-.93 8-4.96 8-9.8z"/></svg></a>
-                    <a href="#" class="hover:text-sandal-500 transition-colors"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
-                    <a href="#" class="hover:text-sandal-500 transition-colors"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
-                </div>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold mb-6 border-b-2 border-sandal-600 inline-block">Quick Links</h4>
-                <ul class="space-y-3">
-                    <li><a href="index.html" class="hover:text-sandal-500 transition-all">Home</a></li>
-                    <li><a href="home2.html" class="hover:text-sandal-500 transition-all">Home2</a></li>
-                    <li><a href="aboutus.html" class="hover:text-sandal-500 transition-all">About Us</a></li>
-                   <li><a href="services.html" class="hover:text-sandal-500 transition-all">Services</a></li>
-                    <li><a href="gallery.html" class="hover:text-sandal-500 transition-all">Gallery</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold mb-6 border-b-2 border-sandal-600 inline-block">Support</h4>
-                <ul class="space-y-3">
-                    <li><a href="book.html" class="hover:text-sandal-500 transition-all">Book!</li>
-                    <li><a href="contact.html" class="hover:text-sandal-500 transition-all">Contact</a></li>
-                    <li><a href="pricing.html" class="hover:text-sandal-500 transition-all">Pricing</a></li>
-                    <li><a href="404.html" class="hover:text-sandal-500 transition-all">404 Error</a></li>
-                    <li><a href="comingsoon.html" class="hover:text-sandal-500 transition-all">Coming Soon</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold mb-6 border-b-2 border-sandal-600 inline-block">Newsletter</h4>
-                <p class="text-sm mb-4">Subscribe for the latest industrial updates.</p>
-                <form class="flex flex-col gap-2">
-                    <input type="email" placeholder="Your email" class="w-full p-3 rounded bg-gray-800 border border-gray-700 focus:border-sandal-600 outline-none transition-all">
-                    <button class="w-full bg-sandal-600 text-white font-bold py-3 rounded hover:bg-sandal-700 transition-all hover:scale-[1.02] active:scale-[0.98]">Subscribe</button>
-                </form>
-            </div>
+<footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+<div class="container mx-auto px-4 md:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+<div class="space-y-4">
+<a class="flex items-center gap-2 hover:opacity-80 transition-opacity flex-shrink-0" href="index.html">
+<img alt="Crane Logo" class="w-10 h-10 object-contain" src="assets/logo"/>
+<span class="text-2xl font-bold text-white dark:text-white">ArtWoods</span>
+</a>
+<p class="text-sm">Global leader in industrial crane rentals and heavy logistics solutions. Reliable, safe, and efficient.</p>
+<div class="flex gap-4 pt-2">
+<a class="hover:text-sandal-500 transition-colors" href="#"><svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5c0-1.98 1.48-3.5 3.5-3.5 1.05 0 2.05.05 2.05.05V9h-1.16c-.95 0-1.11.45-1.11 1.1V12h2.5l-.5 3h-2v6.8c4.56-.93 8-4.96 8-9.8z"></path></svg></a>
+<a class="hover:text-sandal-500 transition-colors" href="#"><svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+<a class="hover:text-sandal-500 transition-colors" href="#"><svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"></path><circle cx="4" cy="4" r="2"></circle></svg></a>
+</div>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6 border-b-2 border-sandal-600 inline-block">Quick Links</h4>
+<ul class="space-y-3">
+<li><a class="hover:text-sandal-500 transition-all" href="index.html">Home</a></li>
+<li><a class="hover:text-sandal-500 transition-all" href="home2.html">Home2</a></li>
+<li><a class="hover:text-sandal-500 transition-all" href="aboutus.html">About Us</a></li>
+<li><a class="hover:text-sandal-500 transition-all" href="services.html">Services</a></li>
+<li><a class="hover:text-sandal-500 transition-all" href="gallery.html">Gallery</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6 border-b-2 border-sandal-600 inline-block">Support</h4>
+<ul class="space-y-3">
+<li><a class="hover:text-sandal-500 transition-all" href="book.html">Contact Us</a></li>
+<li><a class="hover:text-sandal-500 transition-all" href="contact.html">Contact</a></li>
+<li><a class="hover:text-sandal-500 transition-all" href="pricing.html">Pricing</a></li>
+<li><a class="hover:text-sandal-500 transition-all" href="404.html">404 Error</a></li>
+<li><a class="hover:text-sandal-500 transition-all" href="comingsoon.html">Coming Soon</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6 border-b-2 border-sandal-600 inline-block">Newsletter</h4>
+<p class="text-sm mb-4">Subscribe for the latest industrial updates.</p>
+<form class="flex flex-col gap-2">
+<input class="w-full p-3 rounded bg-gray-800 border border-gray-700 focus:border-sandal-600 outline-none transition-all" placeholder="Your email" type="email"/>
+<button class="w-full bg-sandal-600 text-white font-bold py-3 rounded hover:bg-sandal-700 transition-all hover:scale-[1.02] active:scale-[0.98]">Subscribe</button>
+</form>
+</div>
+</div>
+<div class="text-center pt-8 border-t border-gray-800 text-sm">
+            © 2026 ArtWoods Inc. All rights reserved.
         </div>
-
-        <div class="text-center pt-8 border-t border-gray-800 text-sm">
-            &copy; 2026 ArtWoods Inc. All rights reserved.
-        </div>
-    </div>
+</div>
 </footer>
 <script>
         function toggleTheme() {
